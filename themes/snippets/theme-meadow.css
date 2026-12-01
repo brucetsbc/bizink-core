@@ -1,0 +1,38 @@
+/* Theme 08 Meadow: confident rounded Poppins headings, pill buttons (from the radius-button token), and two signature
+   touches modelled on eQuiess Chartered Accountants' site (curved section dividers, circular cropped photos). Unlike
+   the other themes' snippets, these two need an editor to opt a specific section or image in, by adding a CSS class
+   in Elementor's Advanced panel (works the same on V4 atomic and classic widgets):
+
+   Curved dividers — add "bz-wave-top" and/or "bz-wave-bottom" to a Container/Section to curve that edge. The curve
+   is painted in the colour of the section it blends into, so add one fill class too (defaults to the pale
+   surface-alt green if none is given):
+     bz-wave-fill-surface       white
+     bz-wave-fill-surface-alt   pale sage (default)
+     bz-wave-fill-primary       brand green
+     bz-wave-fill-primary-dark  deep green (e.g. curving down into a dark footer)
+   Example: the section just above a footer gets class="bz-wave-bottom bz-wave-fill-primary-dark".
+
+   Circular photos — add "bz-circle" to an Image widget (or its wrapping Container) to crop the photo to a circle,
+   e.g. a "Meet the team" row or icon-style photo tiles like eQuiess's "Client Tools". */
+
+body .elementor :is(h1, h2) { font-weight: 700 !important; letter-spacing: -0.01em; }
+body .elementor :is(h3, h4) { font-weight: 600 !important; }
+
+.bz-circle, .bz-circle img, .bz-circle e-image img, .bz-circle .elementor-widget-image img {
+  border-radius: 50%; aspect-ratio: 1 / 1; object-fit: cover; display: block; overflow: hidden;
+}
+
+.bz-wave-top, .bz-wave-bottom { position: relative; }
+.bz-wave-top::before, .bz-wave-bottom::after {
+  content: ""; position: absolute; left: 0; right: 0; height: clamp(28px, 6vw, 64px);
+  background-color: var(--color-surface-alt);
+  -webkit-mask: no-repeat bottom / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z'/%3E%3C/svg%3E");
+  mask: no-repeat bottom / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.bz-wave-top::before { top: 0; transform: scaleY(-1); }
+.bz-wave-bottom::after { bottom: 0; }
+.bz-wave-fill-surface::before, .bz-wave-fill-surface::after { background-color: var(--color-surface); }
+.bz-wave-fill-surface-alt::before, .bz-wave-fill-surface-alt::after { background-color: var(--color-surface-alt); }
+.bz-wave-fill-primary::before, .bz-wave-fill-primary::after { background-color: var(--color-primary); }
+.bz-wave-fill-primary-dark::before, .bz-wave-fill-primary-dark::after { background-color: var(--color-primary-dark); }

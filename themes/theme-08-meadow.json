@@ -1,0 +1,33 @@
+{
+ "name": "Theme 08 — Meadow",
+ "description": "Vineyard green with a lime accent, Poppins over Mulish, 20px cards and pill buttons. Signature look: curved wave section dividers and circular cropped photos (CSS classes bz-wave-top/bz-wave-bottom + a fill, and bz-circle), in the spirit of eQuiess Chartered Accountants' site.",
+ "tokens": {
+  "color-primary": "#2E7037",
+  "color-primary-dark": "#1B4420",
+  "color-secondary": "#5FA33C",
+  "color-accent": "#9FD163",
+  "color-heading": "#1F4D27",
+  "color-text": "#2B3A28",
+  "color-text-muted": "#637259",
+  "color-surface": "#FFFFFF",
+  "color-surface-alt": "#EEF5E6",
+  "color-border": "#D9E8CB",
+  "color-inverse": "#FFFFFF",
+  "font-heading": "Poppins",
+  "font-body": "Mulish",
+  "text-h1": "clamp(2.4rem, 1.6rem + 3vw, 4rem)",
+  "text-h2": "clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem)",
+  "text-h3": "clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem)",
+  "text-h4": "1.25rem",
+  "text-body": "1.0625rem",
+  "text-small": "0.875rem",
+  "space-xs": "8px",
+  "space-sm": "16px",
+  "space-md": "24px",
+  "space-lg": "48px",
+  "space-section": "clamp(56px, 2.5rem + 3.5vw, 96px)",
+  "container-max": "1200px",
+  "radius-card": "20px",
+  "radius-button": "999px"
+ }
+}
