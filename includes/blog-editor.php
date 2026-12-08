@@ -90,7 +90,7 @@ function bz_core_blog_editor_dialog() {
 		return;
 	}
 	?>
-	<dialog class="bzl-dialog bz-blog-dialog" id="bz-blog-dialog" aria-labelledby="bz-blog-dialog-title">
+	<dialog class="bzl-dialog bz-blog-dialog" id="bz-blog-dialog" aria-labelledby="bz-blog-dialog-title" closedby="none">
 		<header><span id="bz-blog-dialog-title">Write a post</span><button type="button" aria-label="Close" data-bz-blog-close>&times;</button></header>
 		<div class="bzl-body">
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="bz-blog-form">
@@ -173,6 +173,16 @@ function bz_core_blog_editor_dialog() {
 			}
 			if ( ! frame ) {
 				frame = wp.media( { title: 'Choose a featured image', library: { type: 'image' }, multiple: false } );
+				/*
+				 * A native <dialog>'s backdrop sits in the browser's top layer and intercepts every click across
+				 * the whole viewport, even where wp.media's own modal is visually painted above it (that modal
+				 * is an ordinary z-indexed div, not a top-layer element, so it never actually wins hit-testing).
+				 * display:none on the dialog doesn't release the backdrop (it's still .open afterwards) - only
+				 * close() does, so we close and reopen around the picker; the form fields and typed text are
+				 * untouched since the elements stay in the document the whole time.
+				 */
+				frame.on( 'open', function () { d.close(); } );
+				frame.on( 'close', function () { d.showModal(); openEditor(); } );
 				frame.on( 'select', function () {
 					var a = frame.state().get( 'selection' ).first().toJSON();
 					document.getElementById( 'bz-blog-thumb-id' ).value = a.id;
