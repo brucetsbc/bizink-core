@@ -76,7 +76,15 @@ function bz_core_blog_editor_button() {
 
 /* Appended to the Marketing assistant page's own inline <style> (bz_core_render_marketing). */
 function bz_core_blog_editor_css() {
-	return '.bz-blog-dialog{padding:0}.bz-blog-dialog .bzl-body{padding:20px 24px 24px}'
+	/*
+	 * A plain overlay div, not a native <dialog> - a native dialog's own box sits in the browser's top layer
+	 * and always wins hit-testing over an ordinary positioned element wherever they overlap, even one with a
+	 * huge z-index (wp.media's modal, TinyMCE's format-menu flyout), making those unusable while open on top
+	 * of it. Normal z-index stacking (below wp.media's 160000 and TinyMCE's 100100) lets both work untouched.
+	 */
+	return '.bz-blog-overlay{position:fixed;inset:0;z-index:99999;background:rgba(20,24,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}'
+		. '.bz-blog-overlay[hidden]{display:none}'
+		. '.bz-blog-dialog{padding:0}.bz-blog-dialog .bzl-body{padding:20px 24px 24px}'
 		. '.bz-blog-field{margin:0 0 14px}.bz-blog-field label{display:block;font-weight:600;margin:0 0 4px;color:#1d2327}'
 		. '.bz-blog-field input[type=text]{width:100%;font-size:16px;padding:8px 10px;box-sizing:border-box}'
 		. '.bz-blog-thumb{display:flex;align-items:center;gap:12px;margin:0 0 14px}'
@@ -90,38 +98,41 @@ function bz_core_blog_editor_dialog() {
 		return;
 	}
 	?>
-	<dialog class="bzl-dialog bz-blog-dialog" id="bz-blog-dialog" aria-labelledby="bz-blog-dialog-title" closedby="none">
-		<header><span id="bz-blog-dialog-title">Write a post</span><button type="button" aria-label="Close" data-bz-blog-close>&times;</button></header>
-		<div class="bzl-body">
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="bz-blog-form">
-				<?php wp_nonce_field( 'bz_blog_save' ); ?>
-				<input type="hidden" name="action" value="bz_blog_save">
-				<input type="hidden" name="featured_image_id" id="bz-blog-thumb-id" value="0">
-				<div class="bz-blog-field">
-					<label for="bz-blog-title">Title</label>
-					<input type="text" name="title" id="bz-blog-title" required>
-				</div>
-				<div class="bz-blog-thumb">
-					<span id="bz-blog-thumb-preview"><span class="bz-blog-noimg">No image</span></span>
-					<button type="button" class="bzm-btn ghost" data-bz-blog-pick-image>Choose featured image</button>
-					<button type="button" class="bzm-btn link" data-bz-blog-clear-image hidden>Remove</button>
-				</div>
-				<div class="bz-blog-field">
-					<label for="bz-blog-content">Post</label>
-					<textarea name="content" id="bz-blog-content" rows="10"></textarea>
-				</div>
-				<div class="bz-blog-actions">
-					<button type="button" class="bzm-btn ghost" data-bz-blog-close>Cancel</button>
-					<button type="submit" name="bz_blog_status" value="draft" class="bzm-btn ghost">Save draft</button>
-					<button type="submit" name="bz_blog_status" value="publish" class="bzm-btn primary">Publish</button>
-				</div>
-			</form>
+	<div class="bz-blog-overlay" id="bz-blog-overlay" hidden>
+		<div class="bzl-dialog bz-blog-dialog" id="bz-blog-dialog" role="dialog" aria-modal="true" aria-labelledby="bz-blog-dialog-title">
+			<header><span id="bz-blog-dialog-title">Write a post</span><button type="button" aria-label="Close" data-bz-blog-close>&times;</button></header>
+			<div class="bzl-body">
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="bz-blog-form">
+					<?php wp_nonce_field( 'bz_blog_save' ); ?>
+					<input type="hidden" name="action" value="bz_blog_save">
+					<input type="hidden" name="featured_image_id" id="bz-blog-thumb-id" value="0">
+					<div class="bz-blog-field">
+						<label for="bz-blog-title">Title</label>
+						<input type="text" name="title" id="bz-blog-title" required>
+					</div>
+					<div class="bz-blog-thumb">
+						<span id="bz-blog-thumb-preview"><span class="bz-blog-noimg">No image</span></span>
+						<button type="button" class="bzm-btn ghost" data-bz-blog-pick-image>Choose featured image</button>
+						<button type="button" class="bzm-btn link" data-bz-blog-clear-image hidden>Remove</button>
+					</div>
+					<div class="bz-blog-field">
+						<label for="bz-blog-content">Post</label>
+						<textarea name="content" id="bz-blog-content" rows="10"></textarea>
+					</div>
+					<div class="bz-blog-actions">
+						<button type="button" class="bzm-btn ghost" data-bz-blog-close>Cancel</button>
+						<button type="submit" name="bz_blog_status" value="draft" class="bzm-btn ghost">Save draft</button>
+						<button type="submit" name="bz_blog_status" value="publish" class="bzm-btn primary">Publish</button>
+					</div>
+				</form>
+			</div>
 		</div>
-	</dialog>
+	</div>
 	<script>
 	(function () {
+		var o = document.getElementById( 'bz-blog-overlay' );
 		var d = document.getElementById( 'bz-blog-dialog' );
-		if ( ! d || ! d.showModal ) {
+		if ( ! o || ! d ) {
 			return;
 		}
 		var editorReady = false;
@@ -134,7 +145,7 @@ function bz_core_blog_editor_dialog() {
 					wpautop: true,
 					toolbar1: 'formatselect,bold,italic,bullist,numlist,blockquote,link,unlink,undo,redo',
 					toolbar2: '',
-					block_formats: 'Paragraph=p;Heading=h2;Subheading=h3'
+					block_formats: 'Paragraph=p;Heading 2=h2;Heading 3=h3;Heading 4=h4'
 				},
 				quicktags: false,
 				mediaButtons: false
@@ -148,17 +159,28 @@ function bz_core_blog_editor_dialog() {
 			wp.editor.remove( 'bz-blog-content' );
 			editorReady = false;
 		}
+		function openDialog() {
+			o.hidden = false;
+			openEditor();
+			document.getElementById( 'bz-blog-title' ).focus();
+		}
+		function closeDialog() {
+			o.hidden = true;
+			closeEditor();
+		}
 		document.querySelectorAll( '[data-bz-blog-open]' ).forEach( function ( b ) {
-			b.addEventListener( 'click', function () {
-				d.showModal();
-				openEditor();
-			} );
+			b.addEventListener( 'click', openDialog );
 		} );
 		d.querySelectorAll( '[data-bz-blog-close]' ).forEach( function ( b ) {
-			b.addEventListener( 'click', function () { d.close(); } );
+			b.addEventListener( 'click', closeDialog );
 		} );
-		d.addEventListener( 'click', function ( e ) { if ( e.target === d ) d.close(); } );
-		d.addEventListener( 'close', closeEditor );
+		o.addEventListener( 'click', function ( e ) { if ( e.target === o ) closeDialog(); } );
+		var mediaOpen = false;
+		document.addEventListener( 'keydown', function ( e ) {
+			if ( 'Escape' === e.key && ! o.hidden && ! mediaOpen ) {
+				closeDialog();
+			}
+		} );
 
 		document.getElementById( 'bz-blog-form' ).addEventListener( 'submit', function () {
 			if ( window.tinymce && tinymce.get( 'bz-blog-content' ) ) {
@@ -173,16 +195,8 @@ function bz_core_blog_editor_dialog() {
 			}
 			if ( ! frame ) {
 				frame = wp.media( { title: 'Choose a featured image', library: { type: 'image' }, multiple: false } );
-				/*
-				 * A native <dialog>'s backdrop sits in the browser's top layer and intercepts every click across
-				 * the whole viewport, even where wp.media's own modal is visually painted above it (that modal
-				 * is an ordinary z-indexed div, not a top-layer element, so it never actually wins hit-testing).
-				 * display:none on the dialog doesn't release the backdrop (it's still .open afterwards) - only
-				 * close() does, so we close and reopen around the picker; the form fields and typed text are
-				 * untouched since the elements stay in the document the whole time.
-				 */
-				frame.on( 'open', function () { d.close(); } );
-				frame.on( 'close', function () { d.showModal(); openEditor(); } );
+				frame.on( 'open', function () { mediaOpen = true; } );
+				frame.on( 'close', function () { mediaOpen = false; } );
 				frame.on( 'select', function () {
 					var a = frame.state().get( 'selection' ).first().toJSON();
 					document.getElementById( 'bz-blog-thumb-id' ).value = a.id;
