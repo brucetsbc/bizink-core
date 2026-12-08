@@ -19,7 +19,7 @@ body .elementor :is(h1, h2) { font-weight: 700 !important; letter-spacing: -0.01
 body .elementor :is(h3, h4) { font-weight: 600 !important; }
 
 .bz-circle, .bz-circle img, .bz-circle e-image img, .bz-circle .elementor-widget-image img {
-  border-radius: 50%; aspect-ratio: 1 / 1; object-fit: cover; display: block; overflow: hidden;
+  border-radius: 50% !important; aspect-ratio: 1 / 1 !important; object-fit: cover !important; display: block; overflow: hidden;
 }
 
 .bz-wave-top, .bz-wave-bottom { position: relative; }

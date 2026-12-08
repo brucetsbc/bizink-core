@@ -48,10 +48,9 @@
   white-space: normal;
 }
 
-/* H1 highlight spans: gold accent colour + italic (component heading overrides can carry a bare <span>, but not a style attribute). */
+/* H1 highlight spans: gold accent colour (component heading overrides can carry a bare <span>, but not a style attribute). */
 .elementor .e-default-h1 span {
   color: var(--color-accent);
-  font-style: italic;
 }
 
 /* Eyebrow pill: force it to hug its text instead of stretching across its flex column (blockification + stretch
@@ -68,9 +67,365 @@
   display: none;
 }
 
+/* Home hero "Request a callback" card (HERO-01-FORM, component 912): comfortable 2-field (name,
+   phone) Gravity Forms styling, scoped to this one instance by its stable data-interaction-id so
+   the Contact page's full-size version of the same form is untouched. Replaces an earlier, much
+   tighter ruleset that was tuned to squeeze the old 4-field "Get in touch" form into this card. */
+[data-interaction-id="c810fd9"] {
+  padding: 14px 20px !important;
+  gap: 10px !important;
+}
+[data-interaction-id="c810fd9"] .gform_wrapper .gform_fields {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+[data-interaction-id="c810fd9"] .gform_wrapper .gfield {
+  margin-bottom: 0 !important;
+}
+[data-interaction-id="c810fd9"] .gform_wrapper label.gfield_label,
+[data-interaction-id="c810fd9"] .gform_wrapper legend.gfield_label {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 3px !important;
+}
+[data-interaction-id="c810fd9"] .gform_wrapper input[type="text"],
+[data-interaction-id="c810fd9"] .gform_wrapper input[type="tel"] {
+  height: 36px !important;
+  padding: 0px 10px !important;
+  font-size: 0.85rem !important;
+  min-height: 0 !important;
+  border-radius: 8px !important;
+}
+[data-interaction-id="c810fd9"] .gform_wrapper .gform_footer {
+  margin-top: 10px !important;
+  padding-top: 0px !important;
+}
+[data-interaction-id="c810fd9"] .gform_wrapper .gform_footer button,
+[data-interaction-id="c810fd9"] .gform_wrapper .gform_button {
+  width: 100% !important;
+  border-radius: 999px !important;
+  padding: 11px 21px !important;
+  font-size: 12.8px !important;
+}
+
+/* "Request a callback" heading (component 912, form-h, data-interaction-id 6c863bdc) needs to win
+   over the blanket `.grange-v2 h2 {...} !important` clamp(34-48px) rule meant for normal section
+   headings (line ~218 below) - that rule is a class+type selector (.grange-v2 h2), so a class+attr
+   selector here out-specifies it at the same !important tier without needing source-order luck. */
+.grange-v2 [data-interaction-id="6c863bdc"] {
+  font-size: 36px !important;
+}
+
+/* Eyebrows (client request 2026-12-05): plain gold bold text, no pill background, no dot - both the
+   legacy bz-eyebrow global class and the new grange-v2 g-eyebrow class. The dot on bz-eyebrow is NOT
+   a ::before pseudo-element - it's a radial-gradient background-image on the pill itself (bz-eyebrow's
+   own base styling), so background-image: none is needed alongside the ::before removal below. */
+.elementor .bz-eyebrow,
+.grange-v2 .g-eyebrow {
+  background-image: none !important;
+  background-color: transparent !important;
+  color: var(--color-accent) !important;
+  font-weight: 700 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+.elementor .bz-eyebrow::before,
+.grange-v2 .g-eyebrow::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* "How it works" intro: centre the eyebrow pill (its own global class forces align-self:flex-start). */
+[data-interaction-id="5c269db6"] .bz-eyebrow,
+.bz-eyebrow[data-interaction-id="5b221ffb"] {
+  align-self: center !important;
+}
+
 /* Contact form (change request #793): shorter "How can we help?" box (Gravity Forms makes large textareas 288px). */
 .elementor .gform_wrapper.gravity-theme .gfield textarea.large,
 .elementor .gform_wrapper .gfield textarea.large {
   height: 140px;
   min-height: 0;
+}
+
+/* ===== Home page redesign (Grange-home-redesign-Claude-Code-brief.md, 2026-12-04) =====
+   Everything below is scoped under .grange-v2 (applied to the home page's root wrapper only,
+   element 7bf82fab) so it never touches other pages on this site. Two new kit font variables
+   (font-newsreader, font-jakarta) carry the new typefaces without changing the shared
+   font-heading/font-body variables every other page's default styles still use. Colour tokens
+   mostly reuse the existing kit colour variables (already close to the brief's palette); a few
+   extra tones the kit doesn't have (the two darker golds for text-on-light, the cream/gold-tint
+   exact values, navy-deep) are added as local custom properties here, per the brief's own
+   "suggested custom CSS starter". */
+.grange-v2 {
+  --g-navy: var(--color-primary);
+  --g-navy-deep: #18223F;
+  --g-gold: var(--color-accent);
+  --g-gold-hover: #D2C46E;
+  --g-gold-lg: #8C7B26;
+  --g-gold-sm: #7A6A1C;
+  --g-text: var(--color-text);
+  --g-muted: #58617F;
+  --g-cream: #F7F4EC;
+  --g-line: #ECE8DC;
+  --g-line-2: #E6E0CF;
+  --g-gold-tint: #E9DFB4;
+  --g-gold-tint-2: #F1EAD0;
+  --g-white: #FFFFFF;
+  font-family: var(--font-jakarta), var(--font-body), sans-serif;
+}
+.grange-v2 p, .grange-v2 .e-default-p, .grange-v2 li, .grange-v2 a, .grange-v2 button,
+.grange-v2 input, .grange-v2 textarea, .grange-v2 select, .grange-v2 label {
+  font-family: var(--font-jakarta), var(--font-body), sans-serif !important;
+}
+.grange-v2 p { line-height: 1.65 !important; }
+/* Standardize body-copy paragraph size (client request 2026-12-04): lots of per-element font-size
+   tweaks made during the redesign (16px/17px/0.9rem/text-small, etc.) left the page looking
+   inconsistent. Blanket every <p> in the redesign to the scope's own body-text size (0.88rem =
+   14.08px), then carve out the few paragraphs that are deliberately NOT body copy: the testimonial
+   pull-quote + its giant quote-mark glyph, and the small uppercase eyebrow labels. These exception
+   selectors are more specific (two classes/attrs vs. one class + tag) so they still win at the
+   same !important tier. */
+.grange-v2 p {
+  font-size: 0.88rem !important;
+}
+.grange-v2 .g-eyebrow {
+  font-size: 13px !important;
+}
+.grange-v2 [data-interaction-id="3c2aae1d"],
+.grange-v2 [data-interaction-id="5285522c"] {
+  font-size: 64px !important;
+}
+.grange-v2 [data-interaction-id="5d2c57c1"],
+.grange-v2 [data-interaction-id="5aa4ffdc"] {
+  font-size: 23px !important;
+}
+/* About "facts" row (2019/NT · WA/Xero · MYOB, component 172) got shrunk to the new blanket body
+   size too - these are deliberately large stat numbers with a small caption underneath, not body
+   copy. Restore their own sizes (20px numbers, 13px captions). */
+.grange-v2 [data-interaction-id="46e44649"],
+.grange-v2 [data-interaction-id="6da96ca5"],
+.grange-v2 [data-interaction-id="14b5f6da"] {
+  font-size: 20px !important;
+}
+.grange-v2 [data-interaction-id="103e13d3"],
+.grange-v2 [data-interaction-id="113a85b3"],
+.grange-v2 [data-interaction-id="2836f991"] {
+  font-size: 13px !important;
+}
+/* !important throughout this h1/h2 block: the kit's own default-h1/h2 styles (Poppins, uppercase,
+   set directly on the .e-default-h1/.e-default-h2 classes the heading widgets carry) sit at the
+   same specificity as a plain ".grange-v2 h1" selector and otherwise win on source order. */
+.grange-v2 h1, .grange-v2 h2, .grange-v2 .g-serif {
+  font-family: var(--font-newsreader), Georgia, serif !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  color: var(--g-navy) !important;
+}
+.grange-v2 h1 { font-size: clamp(40px, 5vw, 64px) !important; line-height: 1.04 !important; letter-spacing: -0.02em !important; }
+.grange-v2 h2 { font-size: clamp(34px, 3.6vw, 48px) !important; line-height: 1.1 !important; letter-spacing: -0.015em !important; }
+/* Italic accent words: new sections use <em>; the existing hero component's heading override
+   (component 912) is sanitised to a bare <span> by Elementor's overridable-props pipeline, so
+   both tags are covered here. */
+.grange-v2 h1 em, .grange-v2 h2 em, .grange-v2 h1 span, .grange-v2 h2 span {
+  font-style: italic !important;
+  color: var(--g-gold-lg) !important;
+}
+.grange-v2 .is-dark { color: var(--g-white); }
+.grange-v2 .is-dark h1, .grange-v2 .is-dark h2, .grange-v2 .is-dark h3 { color: var(--g-white) !important; }
+.grange-v2 .is-dark h1 em, .grange-v2 .is-dark h2 em,
+.grange-v2 .is-dark h1 span, .grange-v2 .is-dark h2 span { color: var(--g-gold) !important; }
+/* A light (white) card nested inside a dark section keeps navy headings, not white-on-white */
+.grange-v2 .is-dark .g-card h1, .grange-v2 .is-dark .g-card h2, .grange-v2 .is-dark .g-card h3 { color: var(--g-navy) !important; }
+.grange-v2 .g-eyebrow {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-jakarta), var(--font-body), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--g-gold-sm);
+}
+.grange-v2 .g-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--g-gold);
+  flex: 0 0 auto;
+}
+.grange-v2 .is-dark .g-eyebrow { color: var(--g-gold); }
+.grange-v2 .g-section { padding-block: 104px; }
+@media (max-width: 1024px) { .grange-v2 .g-section { padding-block: 72px; } }
+@media (max-width: 767px) { .grange-v2 .g-section { padding-block: 56px; } }
+.grange-v2 .g-card { border-radius: 24px; }
+.grange-v2 .g-card-sm { border-radius: 16px; }
+.grange-v2 .g-float-card { box-shadow: 0 24px 60px rgba(32,45,84,0.16); }
+.grange-v2 a:focus-visible, .grange-v2 button:focus-visible, .grange-v2 input:focus-visible,
+.grange-v2 textarea:focus-visible, .grange-v2 select:focus-visible {
+  outline: 2px solid var(--g-gold);
+  outline-offset: 3px;
+}
+/* Buttons */
+.grange-v2 .g-btn-primary {
+  background: var(--g-navy) !important;
+  color: var(--g-white) !important;
+  font-weight: 600;
+  padding: 16px 28px !important;
+  border-radius: 999px !important;
+}
+.grange-v2 .g-btn-primary:hover { background: var(--g-navy-deep) !important; }
+.grange-v2 .is-dark .g-btn-primary,
+.grange-v2 .g-btn-gold {
+  background: var(--g-gold) !important;
+  color: var(--g-navy) !important;
+  font-weight: 700;
+  padding: 16px 28px !important;
+  border-radius: 999px !important;
+}
+.grange-v2 .is-dark .g-btn-primary:hover,
+.grange-v2 .g-btn-gold:hover { background: var(--g-gold-hover) !important; }
+.grange-v2 .g-btn-text {
+  color: var(--g-navy);
+  font-weight: 600;
+  border-bottom: 2px solid var(--g-gold);
+  padding-bottom: 2px;
+  background: none !important;
+  border-radius: 0 !important;
+}
+.grange-v2 .is-dark .g-btn-text { color: var(--g-white); }
+.grange-v2 .g-btn-outline-light {
+  background: transparent !important;
+  color: var(--g-white) !important;
+  border: 1px solid rgba(255,255,255,0.55) !important;
+  font-weight: 600;
+  padding: 16px 28px !important;
+  border-radius: 999px !important;
+}
+.grange-v2 .g-btn-outline-light:hover { background: rgba(255,255,255,0.12) !important; }
+/* "Our promise" band (why-use-a-bookkeeper, component 169): the lead-in "Our promise:" is a
+   <strong> tag inside the paragraph (component overridable text only keeps bare tags without a
+   style attribute), coloured gold here instead of inline. */
+.grange-v2 .g-promise p strong { color: var(--g-gold); }
+
+/* Home "Key dates" card (component dates-in): restyle the shared [bz_tax_dates] shortcode output
+   to match the design-update mockup — a compact date badge instead of a plain date row, tag chips
+   hidden (mockup shows plain descriptions), "See all key dates" link moved after the list in
+   Elementor and left as a plain link here (button styling stripped by the kit button override). */
+.grange-v2 [data-interaction-id="6459369e"] .bz-upcoming { gap: 10px; }
+.grange-v2 [data-interaction-id="6459369e"] .bz-upcoming-item {
+  background: rgba(255,255,255,0.06) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  gap: 14px !important;
+}
+.grange-v2 [data-interaction-id="6459369e"] .bz-upcoming-date {
+  flex: 0 0 52px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  background: rgba(255,255,255,0.12);
+  color: var(--g-gold) !important;
+  font-family: var(--font-heading, inherit);
+  font-weight: 700 !important;
+  font-size: 0.85rem;
+  border-radius: 10px;
+}
+.grange-v2 [data-interaction-id="6459369e"] .bz-upcoming-desc {
+  color: rgba(255,255,255,0.85) !important;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.grange-v2 [data-interaction-id="6459369e"] .bz-upcoming-desc [class^="tag-"] {
+  display: none;
+}
+
+/* Home "Get in touch" closing CTA (client request 2026-12-04): contact rows get a small gold Feather-
+   style icon (phone/mail/clock) instead of the underlined link-button look; icons are hardcoded gold
+   (#C5B457 = --color-accent) in the SVG itself since this is a background-image, not a mask. */
+[data-interaction-id="266903e3"]::before,
+[data-interaction-id="3b561a87"]::before,
+[data-interaction-id="8b2245"]::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+[data-interaction-id="266903e3"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23C5B457' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E");
+}
+[data-interaction-id="3b561a87"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23C5B457' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='M22 6l-10 7L2 6'/%3E%3C/svg%3E");
+}
+[data-interaction-id="8b2245"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23C5B457' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+}
+
+/* Home "Client stories" testimonial tiles (t1/t2): the quote mark and quote text set font-family:
+   var(--font-newsreader) locally, but the sitewide `.grange-v2 p {...} !important` rule (same
+   !important tier, same-or-higher specificity) always wins over a local style without !important -
+   so the serif font never actually rendered. Re-declare with !important, scoped by each element's
+   own stable data-interaction-id. */
+.grange-v2 [data-interaction-id="3c2aae1d"],
+.grange-v2 [data-interaction-id="5285522c"],
+.grange-v2 [data-interaction-id="5d2c57c1"],
+.grange-v2 [data-interaction-id="5aa4ffdc"] {
+  font-family: var(--font-newsreader), Georgia, serif !important;
+}
+
+/* Home "Get in touch" form (GF form id=1, embedded as a sibling of the now-empty shortcode paragraph
+   "cc-form" since the browser hoists the GF <div> out of the <p> - scope to the parent "cc-right" card
+   instead): Name + Phone share a row like the mockup, Email/Message/privacy note stay full width.
+   Uses CSS order instead of reordering GF's own field array, so field-id merge tags stay untouched. */
+[data-interaction-id="61fed664"] .gform_wrapper .gform_fields {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+}
+[data-interaction-id="61fed664"] .gform_wrapper .gfield {
+  margin-bottom: 0 !important;
+}
+[data-interaction-id="61fed664"] .gform_wrapper #field_1_1 { order: 1; grid-column: 1; }
+[data-interaction-id="61fed664"] .gform_wrapper #field_1_3 { order: 2; grid-column: 2; }
+[data-interaction-id="61fed664"] .gform_wrapper #field_1_2,
+[data-interaction-id="61fed664"] .gform_wrapper #field_1_4,
+[data-interaction-id="61fed664"] .gform_wrapper #field_1_5 {
+  grid-column: 1 / -1;
+}
+[data-interaction-id="61fed664"] .gform_wrapper #field_1_2 { order: 3; }
+[data-interaction-id="61fed664"] .gform_wrapper #field_1_4 { order: 4; }
+[data-interaction-id="61fed664"] .gform_wrapper #field_1_5 { order: 5; }
+@media (max-width: 600px) {
+  [data-interaction-id="61fed664"] .gform_wrapper .gform_fields { grid-template-columns: 1fr !important; }
+  [data-interaction-id="61fed664"] .gform_wrapper #field_1_3 { grid-column: 1; }
+}
+/* Same corner treatment as the hero callback form's inputs (client request 2026-12-04): rectangles
+   with 8px rounded corners instead of the inherited pill shape (border-radius: 999px). Plain
+   `input[type=...]` wasn't specific enough to win: a sitewide inline rule (not in this file - no
+   href, injected elsewhere, probably alongside the site-wide radius-button pill-button change)
+   targets `.gform_wrapper.gform-theme--orbital .gfield input:is([type="text"], ...)` with
+   `border-radius: var(--radius-button,8px) !important`, which is MORE specific than a bare
+   `input[type="text"]` selector even at the same !important tier. This form (GF form id=1) uses
+   the "orbital" theme, so it was hit; the hero callback form (GF form id=4) uses the older
+   "no-framework" theme and was never affected. Mirror the winning rule's own selector shape
+   (adds `.gform-theme--orbital .gfield`) so this override is specific enough to beat it. */
+[data-interaction-id="61fed664"] .gform_wrapper.gform-theme--orbital .gfield input:is([type="text"], [type="email"], [type="tel"]) {
+  border-radius: 8px !important;
+}
+
+/* Match the "Get in touch" form's field height to the new native hero callback form (36px),
+   per client request 2026-12-04. Same specificity bump as the border-radius fix above - Gravity
+   Forms' Orbital theme sets its own min-block-size via a CSS custom property at higher specificity
+   than a plain `input[type=...]` selector, even at the same !important tier. */
+[data-interaction-id="61fed664"] .gform_wrapper.gform-theme--orbital .gfield input:is([type="text"], [type="email"], [type="tel"]) {
+  height: 36px !important;
+  min-block-size: 36px !important;
 }

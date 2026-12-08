@@ -1,0 +1,117 @@
+{
+  "country": "au",
+  "country_name": "Australia",
+  "lang": "en-AU",
+  "version": 1,
+  "status": "draft",
+  "approved": null,
+  "review_by": "2027-06-01",
+  "filters": [
+    { "key": "corp", "label": "Incorporated", "default": true },
+    { "key": "payroll", "label": "I have employees", "default": true },
+    { "key": "vehicle", "label": "Business vehicle", "default": true },
+    { "key": "home", "label": "Home office", "default": false },
+    { "key": "rental", "label": "Rental property", "default": false }
+  ],
+  "items": [
+    {
+      "id": "bank",
+      "group": "Banking",
+      "tag": null,
+      "title": "Bank & credit card statements to {deadline}",
+      "why": "For every business account, so we can reconcile your books to the bank.",
+      "help_url": ""
+    },
+    {
+      "id": "loans",
+      "group": "Banking",
+      "tag": null,
+      "title": "Loan and line of credit statements",
+      "why": "Shows any business borrowing and the interest charged.",
+      "help_url": ""
+    },
+    {
+      "id": "debtors",
+      "group": "Sales & expenses",
+      "tag": null,
+      "title": "Unpaid customer invoices as at {deadline}",
+      "why": "So we can record what customers still owe you.",
+      "help_url": ""
+    },
+    {
+      "id": "creditors",
+      "group": "Sales & expenses",
+      "tag": null,
+      "title": "Bills you owe as at {deadline}",
+      "why": "So we can record what you still owe suppliers.",
+      "help_url": ""
+    },
+    {
+      "id": "cash_receipts",
+      "group": "Sales & expenses",
+      "tag": null,
+      "title": "Receipts for anything paid personally or in cash",
+      "why": "These are easy to miss and easy to claim.",
+      "help_url": ""
+    },
+    {
+      "id": "assets",
+      "group": "Assets",
+      "tag": null,
+      "title": "Invoices for any equipment, computer or furniture bought this year",
+      "why": "So we can add them to your asset register and claim depreciation correctly.",
+      "help_url": ""
+    },
+    {
+      "id": "payroll_summary",
+      "group": "Payroll",
+      "tag": "payroll",
+      "title": "Final payroll summary for the year",
+      "why": "Totals for wages, PAYG withholding and super, so your STP finalisation is accurate.",
+      "help_url": ""
+    },
+    {
+      "id": "bonuses",
+      "group": "Payroll",
+      "tag": "payroll",
+      "title": "Any bonuses declared but not yet paid",
+      "why": "These may still need to be included in this year's figures.",
+      "help_url": ""
+    },
+    {
+      "id": "logbook",
+      "group": "Vehicle",
+      "tag": "vehicle",
+      "title": "Logbook or mileage record for the business vehicle",
+      "why": "Needed to work out the business-use percentage for your vehicle claim.",
+      "help_url": ""
+    },
+    {
+      "id": "director_drawings",
+      "group": "Director",
+      "tag": "corp",
+      "title": "Money you put into or took out of the business personally",
+      "why": "So we can keep your loan account with the business correct.",
+      "help_url": ""
+    },
+    {
+      "id": "home_office",
+      "group": "Home office",
+      "tag": "home",
+      "title": "Hours worked from home, or the floor area used as a home office",
+      "why": "Needed to work out your home office claim.",
+      "help_url": ""
+    },
+    {
+      "id": "rental_summary",
+      "group": "Rental property",
+      "tag": "rental",
+      "title": "Rental income and expenses for any investment property",
+      "why": "So we can include your rental property in this year's return.",
+      "help_url": ""
+    }
+  ],
+  "changelog": [
+    { "version": 1, "date": "2026-12-02", "note": "First AU list, for the Client Hub pilot (client-hub-demo / Senior & Junior)." }
+  ]
+}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bizink Core
  * Description: Shared features for Bizink accountant sites: client details ([bz] shortcode), Resources, Calculators, Team, Partners, region packs, key tax dates, glossary and Gravity Forms tags.
- * Version:     0.39.4
+ * Version:     0.40.0
  * Author:      Bizink
  * Text Domain: bizink-core
  * Update URI:  https://github.com/brucetsbc/bizink-core
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BZ_CORE_VERSION', '0.39.4' );
+define( 'BZ_CORE_VERSION', '0.40.0' );
 define( 'BZ_CORE_OPTION', 'bz_client_details' );
 
 /*
@@ -49,6 +49,7 @@ function bz_core_master_request( $url, $args = array() ) {
 require_once __DIR__ . '/includes/content-types.php';
 require_once __DIR__ . '/includes/regions.php';
 require_once __DIR__ . '/includes/tax-dates.php';
+require_once __DIR__ . '/includes/year-end-checklist.php';
 require_once __DIR__ . '/includes/api.php';
 require_once __DIR__ . '/includes/gravity-forms.php';
 require_once __DIR__ . '/includes/glossary.php';
@@ -56,6 +57,7 @@ require_once __DIR__ . '/includes/partners.php';
 require_once __DIR__ . '/includes/video-library.php';
 require_once __DIR__ . '/includes/feedback.php';
 require_once __DIR__ . '/includes/marketing.php';
+require_once __DIR__ . '/includes/blog-editor.php';
 require_once __DIR__ . '/includes/login.php';
 require_once __DIR__ . '/includes/site-theme.php';
 require_once __DIR__ . '/includes/theme-hero.php';
@@ -108,6 +110,9 @@ function bz_core_fields() {
 		'ga4_property_id'    => array( 'GA4 property ID', 'text', 'Numbers only, from Google Analytics → Admin → Property details. Used by the Marketing page for visitors and downloads.' ),
 		'search_console'     => array( 'Search Console property', 'text', 'e.g. sc-domain:firm.com.au or https://www.firm.com.au/. Used by the Marketing page for Google search clicks.' ),
 		'cookie_banner'      => array( 'Cookie banner', 'cookie', 'UK and Ireland: "Ask for consent" (analytics waits for Accept). Elsewhere a notice is enough if the firm wants one. Visitors can reopen it from any link to #cookie-settings, e.g. the [bz_cookie_settings] shortcode in the footer.' ),
+		'hub_docs_deadline'  => array( 'Year-end documents deadline', 'date', 'Client Hub year-end checklist: when the firm wants this year\'s documents by. Shown on the checklist and in the upcoming key dates.' ),
+		'hub_upload_url'     => array( 'Client Hub upload link', 'url', 'The firm\'s own secure document portal (e.g. a client portal, SmartVault, Suralink). Never a WordPress upload. Empty sends visitors to the contact page instead.' ),
+		'hub_reply_time'     => array( 'Client Hub reply time', 'text', 'e.g. "1–2 business days". Shown after a client submits the year-end checklist and on the "Ask your team" tile.' ),
 		'live_domain'        => array( 'Live domain', 'text', 'The firm\'s real domain, e.g. firm.com.au. Shown on the branded downloads while the site is still on its staging address; blank uses this site\'s address.' ),
 		'cookie_text'        => array( 'Cookie banner text', 'textarea', 'Optional. Leave empty for the standard wording. A link to the privacy policy is added after it.' ),
 		'social_facebook'    => array( 'Facebook', 'url', 'Full address of the firm\'s page. Social links are used in newsletters (and footers); leave empty to hide.' ),

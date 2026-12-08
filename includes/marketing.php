@@ -277,6 +277,20 @@ function bz_core_mkt_rule_plan( $ctx ) {
 
 /* ---------- Template draft (no Claude key) ---------- */
 
+/*
+ * Where a draft should open for editing. Posts default to the standard editor (block editor on Bizink Blocks
+ * sites, or WordPress's classic/block post screen on Elementor sites) so clients aren't dropped into the full
+ * Elementor canvas for routine blog posts; a post only opens in Elementor if it was already built there (an
+ * older draft, or one a client switched to by hand) - see tools\blog_editor.py for fixing up existing sites that
+ * still default new posts into Elementor from an earlier version of this function.
+ */
+function bz_core_mkt_edit_url( $post_id ) {
+	if ( class_exists( '\Elementor\Plugin' ) && 'builder' === get_post_meta( $post_id, '_elementor_edit_mode', true ) ) {
+		return admin_url( 'post.php?post=' . absint( $post_id ) . '&action=elementor' );
+	}
+	return get_edit_post_link( $post_id, 'raw' );
+}
+
 /**
  * A plan idea's title is written for the accountant ("Share the "Tax Checklist" download", "Spotlight: Business
  * Tax", "Reminder: ..."). Turn it into a title for readers of the post.
@@ -1159,7 +1173,7 @@ add_action(
 				continue;
 			}
 			if ( ! empty( $item['post_id'] ) && get_post( $item['post_id'] ) ) {
-				wp_safe_redirect( get_edit_post_link( $item['post_id'], 'raw' ) );
+				wp_safe_redirect( bz_core_mkt_edit_url( $item['post_id'] ) );
 				exit;
 			}
 			$ctx   = bz_core_mkt_context();
@@ -1187,7 +1201,7 @@ add_action(
 			}
 			$plan['items'][ $i ]['post_id'] = $post_id;
 			update_option( 'bz_mkt_plan', $plan, false );
-			wp_safe_redirect( get_edit_post_link( $post_id, 'raw' ) );
+			wp_safe_redirect( bz_core_mkt_edit_url( $post_id ) );
 			exit;
 		}
 		bz_core_mkt_back( 'That idea is no longer in the plan.' );
@@ -1477,7 +1491,7 @@ function bz_core_render_marketing() {
 		echo '<input type="hidden" name="action" value="' . esc_attr( $action ) . '">' . $extra; // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<button class="' . esc_attr( $class ) . '">' . esc_html( $label ) . '</button></form>';
 	};
-	echo '<style>' . bz_core_mkt_css() . bz_core_support_dialog_css() . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput -- static CSS.
+	echo '<style>' . bz_core_mkt_css() . bz_core_support_dialog_css() . ( function_exists( 'bz_core_blog_editor_css' ) ? bz_core_blog_editor_css() : '' ) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput -- static CSS.
 	?>
 	<div class="wrap bzm">
 		<h1 class="screen-reader-text">Marketing assistant</h1>
@@ -1489,6 +1503,7 @@ function bz_core_render_marketing() {
 					<p><?php echo esc_html( bz_core_mkt_enabled() ? 'How your website is doing, and ideas for what to post next.' : 'How your website is doing, plus help and news from Bizink.' ); ?></p>
 				</div>
 				<div class="bzm-help">
+					<?php do_action( 'bz_core_marketing_hero_actions' ); ?>
 					<a class="bzm-btn light" href="<?php echo esc_url( BZ_SUPPORT_KB ); ?>" target="_blank" rel="noopener">Knowledge base</a>
 					<?php if ( bz_core_mkt_news() ) : ?>
 						<a class="bzm-btn light" href="#bzm-news">Bizink latest news</a>
@@ -1557,7 +1572,7 @@ function bz_core_render_marketing() {
 				}
 				echo '</details></div><div class="bzm-actions">';
 				if ( ! empty( $item['post_id'] ) && get_post( $item['post_id'] ) ) {
-					echo '<a class="bzm-btn primary" href="' . esc_url( get_edit_post_link( $item['post_id'] ) ) . '">' . esc_html( 'publish' === get_post_status( $item['post_id'] ) ? 'View post' : 'Open draft' ) . '</a>';
+					echo '<a class="bzm-btn primary" href="' . esc_url( bz_core_mkt_edit_url( $item['post_id'] ) ) . '">' . esc_html( 'publish' === get_post_status( $item['post_id'] ) ? 'View post' : 'Open draft' ) . '</a>';
 				} else {
 					echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" onsubmit="this.querySelector(\'button\').disabled=true;this.querySelector(\'button\').textContent=\'Writing…\'">';
 					wp_nonce_field( 'bz_mkt_draft_' . $item['id'] );
